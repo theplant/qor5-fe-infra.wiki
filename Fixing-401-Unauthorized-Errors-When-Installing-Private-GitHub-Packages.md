@@ -23,6 +23,8 @@ Package downloads occur over HTTPS and require explicit credentials.
    ```bash
    npm login --registry=https://npm.pkg.github.com --scope=@theplant
 
+   username is your github name, password is the pat you just created.
+
 
 ## ✅ Solution 2: Configure Authentication via `.npmrc`
 
