@@ -4,7 +4,7 @@ Package downloads occur over HTTPS and require explicit credentials.
 
 ---
 
-## ✅ Solution 1: Authenticate via `npm login` 
+## For personal install
 
 1. **Generate a GitHub Personal Access Token (PAT)**
 
@@ -19,3 +19,51 @@ Package downloads occur over HTTPS and require explicit credentials.
 
    ```bash
    npm login --registry=[https://npm.pkg.github.com](https://npm.pkg.github.com) --scope=@theplant
+
+
+## For CI/CD install
+
+For automated CI/CD pipelines, use secrets.GITHUB_TOKEN which is automatically provided by GitHub Actions.
+
+🗂️ Step 1: Add Permissions
+Add packages: read permission to your job:
+```
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+```
+
+🗂️ Step 2: Configure npm Authentication Before Installing
+Append the auth token to .npmrc before running pnpm install or npm install:
+
+```
+steps:
+  - uses: actions/checkout@v4
+
+  - name: Configure npm authentication
+    run: echo "//npm.pkg.github.com/:_authToken=${{ secrets.GITHUB_TOKEN }}" >> .npmrc
+
+  - name: Install dependencies
+    run: pnpm install
+
+```
+
+⚠️ Common Pitfall: Missing Trailing Newline in .npmrc
+If your .npmrc file does not end with a newline character, the appended token will be concatenated to the last line instead of being on a new line.
+
+❌ Before (incorrect):
+
+```
+always-auth=true//npm.pkg.github.com/:_authToken=xxx
+```
+
+✅ After (correct):
+
+```
+always-auth=true
+//npm.pkg.github.com/:_authToken=xxx
+```
+
