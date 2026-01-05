@@ -13,12 +13,18 @@ Package downloads occur over HTTPS and require explicit credentials.
    - Minimum required permissions:
      - `read:packages` 
      - `repo` (if the target repository is private)
+<img width="720" height="371" alt="image" src="https://github.com/user-attachments/assets/7514a3c7-500a-4ba3-be00-7f172d9ff81d" />
+<img width="720" height="410" alt="image" src="https://github.com/user-attachments/assets/f9893d9e-8978-4bd7-8640-7638132378c6" />
+<img width="719" height="233" alt="image" src="https://github.com/user-attachments/assets/3ba1ece4-5fb9-49ce-9900-dfe592259d55" />
+
 
 2. **Login to GitHub Packages**
 
-   ```bash
-   npm login --registry=[https://npm.pkg.github.com](https://npm.pkg.github.com) --scope=@theplant
+Use **Github Account** + the **personal access token** （you just created） to login
 
+```bash
+  npm login --registry=[https://npm.pkg.github.com](https://npm.pkg.github.com) --scope=@theplant
+```
 
 ## For CI/CD install
 
