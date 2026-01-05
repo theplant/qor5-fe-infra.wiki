@@ -13,7 +13,6 @@ Package downloads occur over HTTPS and require explicit credentials.
    - Minimum required permissions:
      - `read:packages` 
      - `repo` (if the target repository is private)
-   - If your organization enforces **SSO (Single Sign-On)**, you must click **"Authorize SSO"** after token creation.
 
 2. **Login to GitHub Packages**
 
