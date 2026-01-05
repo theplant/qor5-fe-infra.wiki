@@ -23,7 +23,7 @@ Package downloads occur over HTTPS and require explicit credentials.
 Use **Github Account** + the **personal access token** （you just created） to login
 
 ```bash
-  npm login --registry=[https://npm.pkg.github.com](https://npm.pkg.github.com) --scope=@theplant
+  npm login --registry="https://npm.pkg.github.com" --scope=@theplant
 ```
 
 ## For CI/CD install
